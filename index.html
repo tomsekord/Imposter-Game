@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imposter Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <button id="lang-btn" class="btn lang-btn">עברית</button>
+      <h1 data-i18n="title">🕵️ Imposter</h1>
+      <p class="tagline" data-i18n="tagline">Pass-and-play party game</p>
+    </header>
+
+    <!-- SETUP SCREEN -->
+    <section id="setup" class="screen active">
+      <h2 data-i18n="players">Players</h2>
+      <div id="player-list" class="player-list"></div>
+      <div class="add-player">
+        <input id="player-name" type="text" data-i18n-ph="addPlayerPh" maxlength="20" />
+        <button id="add-player-btn" class="btn" data-i18n="add">Add</button>
+      </div>
+
+      <h2 data-i18n="categories">Categories</h2>
+      <p class="hint small" data-i18n="categoriesHint"></p>
+      <div class="cat-controls">
+        <button id="cat-all" class="btn small-btn" data-i18n="selectAll">Select all</button>
+        <button id="cat-none" class="btn small-btn" data-i18n="clearAll">Clear</button>
+        <span id="cat-count" class="cat-count"></span>
+      </div>
+      <div id="category-grid" class="category-grid"></div>
+
+      <h2 data-i18n="imposters">Imposters</h2>
+      <div class="stepper">
+        <button id="imposters-minus" class="btn round">−</button>
+        <span id="imposters-count">1</span>
+        <button id="imposters-plus" class="btn round">+</button>
+      </div>
+
+      <h2 data-i18n="difficultyHeading">Difficulty</h2>
+      <div class="difficulty-grid">
+        <button id="diff-easy" class="btn toggle" data-i18n="diffEasy">Easy</button>
+        <button id="diff-normal" class="btn toggle active" data-i18n="diffNormal">Normal</button>
+        <button id="diff-hard" class="btn toggle" data-i18n="diffHard">Hard</button>
+        <button id="diff-impossible" class="btn toggle" data-i18n="diffImpossible">Impossible</button>
+      </div>
+      <p class="hint small" id="difficulty-explain"></p>
+
+      <button id="start-btn" class="btn primary big" data-i18n="startGame">Start Game</button>
+      <p id="setup-error" class="error"></p>
+    </section>
+
+    <!-- REVEAL SCREEN -->
+    <section id="reveal" class="screen">
+      <h2><span data-i18n="passTo">Pass to</span> <span id="reveal-name"></span></h2>
+      <button id="reveal-show-btn" class="btn primary big" data-i18n="tapToReveal">Tap to reveal</button>
+
+      <div id="reveal-card" class="card hidden">
+        <p class="card-label" id="reveal-card-label" data-i18n="yourWord">Your word</p>
+        <p id="reveal-word" class="word"></p>
+        <div id="reveal-hint-block" class="hidden">
+          <p class="card-label" data-i18n="hintCategory">Category</p>
+          <p id="reveal-hint-cat" class="word small-word"></p>
+          <div id="reveal-subhint-block">
+            <p class="card-label" data-i18n="hintSub">Hint</p>
+            <p id="reveal-hint" class="word small-word"></p>
+          </div>
+        </div>
+        <button id="reveal-next-btn" class="btn primary big" data-i18n="hideNext">Hide & next</button>
+      </div>
+
+      <button id="reveal-back-btn" class="btn big hidden" data-i18n="back">Back</button>
+    </section>
+
+    <!-- DISCUSS SCREEN -->
+    <section id="discuss" class="screen">
+      <h2 data-i18n="discuss">Discuss!</h2>
+      <p class="hint" data-i18n="discussHint"></p>
+      <h2 data-i18n="turnOrder">Turn order</h2>
+      <ol id="turn-order" class="turn-order"></ol>
+      <button id="reveal-answer-btn" class="btn primary big" data-i18n="revealImposters">Reveal the Imposter(s)</button>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="results" class="screen">
+      <h2 data-i18n="results">Results</h2>
+      <p class="card-label" data-i18n="theImposters">The imposter(s)</p>
+      <p id="results-imposters" class="word imposter"></p>
+
+      <button id="reveal-word-btn" class="btn primary big" data-i18n="revealWord">Reveal the word</button>
+      <div id="results-word-block" class="hidden">
+        <p class="card-label" data-i18n="theWordWas">The secret word was</p>
+        <p id="results-word" class="word"></p>
+        <button id="hide-word-btn" class="btn big" data-i18n="hideWord">Hide the word</button>
+      </div>
+
+      <button id="play-again-btn" class="btn primary big" data-i18n="playAgain">Play Again</button>
+      <button id="new-setup-btn" class="btn big" data-i18n="changeSettings">Change Settings</button>
+    </section>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
